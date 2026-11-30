@@ -4,15 +4,16 @@
 #
 # Using MCMC on CUDA GPU through the Python class imgpu.Mcgpu.
 #
-
-# import imgpu
+import imgpu
+from imgpu import MCMC_REAL
 import numpy as np
+import matplotlib.pyplot as plt
 import time
 import sys
-from numpy import pi, array, float32, int32, uint8, int64, uint64, where, \
-     zeros, ones, arange, ones_like, linspace, sqrt, argsort
-from matplotlib.pyplot import figure, plot, subplot, show, hist, grid, axis, \
-    xlabel, ylabel, title
+# from numpy import pi, array, float32, int32, uint8, int64, uint64, where, \
+#      zeros, ones, arange, ones_like, linspace, sqrt, argsort
+# from matplotlib.pyplot import figure, plot, subplot, show, hist, grid, axis, \
+#     xlabel, ylabel, title
 
 ndim = 6
 varnames = ['theta0','lambda1','T0', 'psi','r0', 'ymax']
@@ -25,7 +26,7 @@ vars = np.array([
     [1e-5, 0.20718812,1.57],
     [ 7e14, 1.15e15, 1.5e15],
     [2e15, 2.44593e16, 3e16]
-    ])
+    ], dtype=MCMC_REAL)
 
 logvar = [1,2,4,5]
 vars[logvar] = np.log10(vars[logvar])
@@ -47,7 +48,7 @@ for band in bands:
 #
 # Save table [nu, spec] as float32 binary file
 #
-nuspect = np.column_stack((nu, spec)).astype(dtype=np.float32)
+nuspect = np.column_stack((nu, spec)).astype(dtype=MCMC_REAL)
 nuspect.tofile("test/nuspect.bin")
 
 #
@@ -55,13 +56,13 @@ nuspect.tofile("test/nuspect.bin")
 #
 # pdescr1[6]: 1 - nonangular, 2 - angular parameter
 #
-pdescr1 = np.array((1, 1, 1, 1, 1, 1),  dtype=int32)
+pdescr1 = np.array((1, 1, 1, 1, 1, 1),  dtype=MCMC_REAL)
 # pmint1[6] & pmaxt1[6]: lower and upper limits (the prior boundaries)
-pmint1 = np.array(vars[:,0], dtype=float32)
-pmaxt1 = np.array(vars[:,2], dtype=float32)
+pmint1 = np.array(vars[:,0], dtype=MCMC_REAL)
+pmaxt1 = np.array(vars[:,2], dtype=MCMC_REAL)
 
 
-sys.exit(0)
+# sys.exit(0)
 
 #
 # Create the 'rspc' object of the 'Mcgpu' class.
@@ -76,7 +77,7 @@ sys.exit(0)
 rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1,
                    coor=nu, dat=spec)   # , nburn=500, niter=1500)
 
-sys.exit(0)
+# sys.exit(0)
 
 #
 # The burnin_and_search() method does everything. 
@@ -96,7 +97,7 @@ im = chi2.argmin()   # Indices of the chi^2 minimums
 pout = rspc.pout
 
 print('The minimum chi^2 at chi2[%d] = %f' % (im, chi2[im]))
-print('pout[:,%d] = ' % (im), pout[:,im])
+print('pout[:,%d] = ' % im, pout[:,im])
 
 
 #
@@ -104,10 +105,10 @@ print('pout[:,%d] = ' % (im), pout[:,im])
 # really helpful. Below is the case of only two parameters, x and y.
 #
                                               
-figure(figsize=(12,8))
+plt.figure(figsize=(12,8))
 
 for ip in range(6):
-    subplot(2,3,ip+1); hist(pout[ip,:], 50, color='b'); grid(1)
+    plt.subplot(2,3,ip+1); plt.hist(pout[ip,:], 50, color='b'); plt.grid(1)
     # xlabel('x')
     # title(r'MCMC Output Distribution for X')
 
