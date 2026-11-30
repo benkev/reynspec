@@ -92,9 +92,20 @@ float planck(float T, float nu) {
 float y1_func(float theta0, float lambda1, float T0,
                          float psi, float nu) {
     float tanth = tanf(theta0);
-    float y1;
+    float y1, tn;
+    
+    y1 = lambda1/myu;
 
-    y1 = ak/(16*myu*myu) * lambda1*lambda1 * powf(T0,-1.35f) * powf(nu,-2.1f);
+    printf("y1_func: y1=%g \n", y1);
+    // y1 = (ak/16.f) * y1*y1;
+    // printf("y1_func: y1=%g \n", y1);
+    tn = powf(T0,-1.35f) * powf(nu,-2.1f);
+    printf("y1_func: powf(T0,-1.35f) = %g, powf(nu,-2.1f) = %g, tn = %g \n",
+           powf(T0,-1.35f), powf(nu,-2.1f), tn);
+    printf("y1_func: y1 * tn = %g \n", y1 * tn);
+    y1 = y1 * tn * y1;
+    y1 = (ak/16.f) * y1;
+    printf("y1_func: y1=%g \n", y1);
     y1 *= (1.f + tanth*tanth) / (tanth*tanth);
     y1 *= (sinf(2.f*theta0) * cosf(2.f*psi) + 2.f*theta0) / (2*theta0*theta0);
     y1 = powf(y1, 0.33333333f);
