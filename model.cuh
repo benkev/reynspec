@@ -69,13 +69,13 @@ __device__ int model(CCalcModel *mc, int id, int ipt, int imd, int ipass) {
 
     mc->datm[imd] = Sv;
 
-    if (imd < 100)
-        printf("\nid=%d, ipt=%d, imd=%d, Sv=%g\n" \
-               "theta0=%g, lambda1=%g, T0=%g, psi=%g, r0=%g, ymax=%g, nu=%g, " \
-               "dist=%g\n", id, ipt, imd, (double)Sv,
-               (double)theta0, (double)lambda1, (double)T0,
-               (double)psi, (double)r0, (double)ymax, (double)nu,
-               (double)dist);
+    // if (imd < 100)
+    //     printf("\nid=%d, ipt=%d, imd=%d, Sv=%g\n" \
+    //       "theta0=%g, lambda1=%g, T0=%g, psi=%g, r0=%g, ymax=%g, nu=%g, " \
+    //       "dist=%g\n", id, ipt, imd, (double)Sv,
+    //            (double)theta0, (double)lambda1, (double)T0,
+    //            (double)psi, (double)r0, (double)ymax, (double)nu,
+    //            (double)dist);
 
    return 1;
 }

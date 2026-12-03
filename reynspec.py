@@ -28,8 +28,8 @@ vars = np.array([
     [2e15, 2.44593e16, 3e16]
     ], dtype=MCMC_REAL)
 
-logvar = [1,2,4,5]
-vars[logvar] = np.log10(vars[logvar])
+# logvar = [1,2,4,5]
+# vars[logvar] = np.log10(vars[logvar])
 
 
 
@@ -75,7 +75,7 @@ pmaxt1 = np.array(vars[:,2], dtype=MCMC_REAL)
 #
 
 rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1,
-                   coor=nu, dat=spec)   # , nburn=500, niter=1500)
+                   coor=nu, dat=spec, nburn=500, niter=1500)
 
 # sys.exit(0)
 
@@ -112,4 +112,4 @@ for ip in range(6):
     # xlabel('x')
     # title(r'MCMC Output Distribution for X')
 
-show()
+plt.show()
