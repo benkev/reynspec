@@ -1,0 +1,77 @@
+import numpy as np
+import spec_calc as sc
+import sys
+
+# import matplotlib
+# matplotlib.use('TkAgg')
+import matplotlib.pyplot as plt
+#plt.ion()
+
+dist = 5.49e21
+#
+# These values were found through MCMC
+#
+varnames = ['theta0','lambda1','T0', 'psi','r0', 'ymax']
+vars = np.array([7.41046200e-01, 3.55741472e+13, 5.57499845e+04,
+                 2.22732395e-02, 1.49888240e+15, 2.00072145e+15])
+vars = np.array([1.55525104e-01, 3.56702809e+13, 9.12710527e+03,
+                 4.97804315e-02, 1.23225984e+15, 4.50836392e+15])
+
+#
+# Read spectrums and frequencies
+#
+f1 = plt.figure()
+ax1 = f1.add_subplot(111)
+f2 = plt.figure()
+ax2 = f2.add_subplot(111)
+
+#
+# Read spectrums and frequencies.
+# Plot frequency bands in different colors. 
+#
+spec = []
+nu = []
+x = []
+n0 = 0
+bands = "LSCXKQ"
+cols = "bgrcmykw"
+for ib in range(len(bands)):
+    band = bands[ib]
+    sp1 = np.loadtxt(f'./fit_26.01.2017/gauss/spec_{band}.txt')
+    spec = np.append(spec, sp1)
+    nu1 = np.loadtxt(f'./fit_26.01.2017/gauss/freqs_{band}.txt')
+    nu = np.append(nu, nu1)
+
+    npt = len(nu1) 
+    
+    x = np.arange(n0, n0+npt)
+    print("n0, npt, n0+npt = ", n0, npt, n0+npt, ", color=", cols[ib])
+    n0 = n0 + npt
+    # plt.plot(x, nu1, color=cols[ib], lw=3)
+    # plt.plot(x[0], nu1[0], '.', color='k', lw=3)
+    # plt.plot(x[-1], nu1[-1], '.', color='k', lw=3)
+    ax1.plot(x, nu1, color=cols[ib], lw=3, label=bands[ib])
+    ax1.plot(x[0], nu1[0], '.', color='k', lw=3)
+    ax1.plot(x[-1], nu1[-1], '.', color='k', lw=3)
+    ax2.plot(nu1, sp1, color=cols[ib], lw=2, label=bands[ib])
+
+    # Sv_func(theta0,lambda1,T0,psi,r0,ymax, nu, dist)
+    spm = sc.Sv_func(*vars, nu1, dist)
+    ax2.plot(nu1, spm, 'k')
+
+ax1.grid(1)
+ax1.set_title("Frequencies from fit_26.01.2017")
+ax1.set_ylabel(r"$\nu$ (Hz)", fontsize=14)
+ax1.legend()
+                
+ax2.grid(1)
+ax2.set_xlabel(r"$\nu$ (Hz)", fontsize=14)
+ax2.set_ylabel(r"Spectra", fontsize=14)
+ax2.legend()
+
+frm = np.logspace(1e9, 5e10, 1000)
+flx = sc.Sv_func(*vars, frm, dist)
+
+
+plt.show()
+
