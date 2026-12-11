@@ -67,14 +67,14 @@ ax1.set_title("Frequencies from fit_26.01.2017")
 ax1.set_ylabel(r"$\nu$ (Hz)", fontsize=14)
 ax1.legend()
 
-frm = np.linspace(1e9, 5e10, 1000)
-print("frm = ", frm[:10])
+freq_m = np.linspace(1e9, 5e10, 1000)              # Model frequency
+print("freq_m = ", freq_m[:10])
 
-flx = sc.Sv_func(*vars, frm, dist)
-print("frm = ", frm[:10])
+flux_m = sc.Sv_func(*vars, freq_m, dist)           # Model flux
+print("freq_m = ", freq_m[:10])
 
-ax2.plot(frm, flx, 'k')
-# ax2.loglog(frm, flx, 'k')
+ax2.plot(freq_m, flux_m, 'k')
+# ax2.loglog(freq_m, flux_m, 'k')
 
 ax2.grid(1)
 ax2.set_xlabel(r"$\nu$ (Hz)", fontsize=14)
