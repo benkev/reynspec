@@ -10,6 +10,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 import time
 import sys
+
+# np.set_printoptions(precision=4, suppress=True, legacy='1.25')
+
 # from numpy import pi, array, float32, int32, uint8, int64, uint64, where, \
 #      zeros, ones, arange, ones_like, linspace, sqrt, argsort
 # from matplotlib.pyplot import figure, plot, subplot, show, hist, grid, axis, \
