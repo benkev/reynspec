@@ -49,6 +49,15 @@ for band in bands:
     nu = np.append(nu, np.loadtxt(fgdir + f'freqs_{band}.txt'))
 
 #
+# These two points are to be added to nu and spec
+# 
+nu_04 =  0.4e9
+nu_142 = 1.42e9
+Sv_04 = 2.5e-3
+Sv_142 = 3.93e-3
+
+result = np.column_stack((a, b))
+#
 # Save table [nu, spec] as float32 binary file
 #
 nuspect = np.column_stack((nu, spec)).astype(dtype=MCMC_REAL)
