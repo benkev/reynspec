@@ -13,10 +13,10 @@ dist = 5.49e21
 #
 #    Sv_func(theta0,  lambda1,  T0,   psi,  r0,   ymax,  nu,  dist)
 varnames = ['theta0','lambda1','T0', 'psi','r0', 'ymax']
-vars = np.array([7.41046200e-01, 3.55741472e+13, 5.57499845e+04,
-                 2.22732395e-02, 1.49888240e+15, 2.00072145e+15])
-vars = np.array([1.55525104e-01, 3.56702809e+13, 9.12710527e+03,
-                 4.97804315e-02, 1.23225984e+15, 4.50836392e+15])
+# vars = np.array([7.41046200e-01, 3.55741472e+13, 5.57499845e+04,
+#                  2.22732395e-02, 1.49888240e+15, 2.00072145e+15])
+# vars = np.array([1.55525104e-01, 3.56702809e+13, 9.12710527e+03,
+#                  4.97804315e-02, 1.23225984e+15, 4.50836392e+15])
 vars = np.array([0.82, 10**(13.08), 1e4, np.radians(10),
                  10**(14.89), 10**(16.24)])
 
@@ -29,8 +29,20 @@ f2 = plt.figure()
 ax2 = f2.add_subplot(111)
 
 #
+# These two points are to be added to nu and spec
+# 
+nu_04 =  0.4e9
+nu_142 = 1.42e9
+Sv_04 = 2.5e-3
+Sv_142 = 3.93e-3
+
+#
 # Read spectrums and frequencies.
-# Plot frequency bands in different colors. 
+# Plot frequency bands in different colors.
+# Frequencies and spectra are read from the directories under
+# ./fit_26.01.2017/gauss/,  freqs_{band} and spec_{band}, band by band.
+# nu1: frequencies of an individual band
+# sp1: spectrum of an individual band for the nu1[:] frequencies
 #
 spec = []
 nu = []
@@ -40,10 +52,12 @@ bands = "LSCXKQ"
 cols = "bgrcmykw"
 for ib in range(len(bands)):
     band = bands[ib]
-    sp1 = np.loadtxt(f'./fit_26.01.2017/gauss/spec_{band}.txt')
-    spec = np.append(spec, sp1)
+    
     nu1 = np.loadtxt(f'./fit_26.01.2017/gauss/freqs_{band}.txt')
     nu = np.append(nu, nu1)
+    
+    sp1 = np.loadtxt(f'./fit_26.01.2017/gauss/spec_{band}.txt')
+    spec = np.append(spec, sp1)
 
     npt = len(nu1) 
     
@@ -62,6 +76,9 @@ for ib in range(len(bands)):
     # spm = sc.Sv_func(*vars, nu1, dist)
     # ax2.plot(nu1, spm, 'k')
 
+ax2.plot(nu_04, Sv_04, 'bo', lw=2)
+ax2.plot(nu_142, Sv_142, 'bo', lw=2)
+         
 ax1.grid(1)
 ax1.set_title("Frequencies from fit_26.01.2017")
 ax1.set_ylabel(r"$\nu$ (Hz)", fontsize=14)
