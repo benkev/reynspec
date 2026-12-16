@@ -7,6 +7,8 @@ import sys
 import matplotlib.pyplot as plt
 #plt.ion()
 
+# np.set_printoptions(precision=4, suppress=True, legacy='1.25')
+
 dist = 5.49e21
 #
 # These values were found through MCMC
@@ -19,6 +21,8 @@ varnames = ['theta0','lambda1','T0', 'psi','r0', 'ymax']
 #                  4.97804315e-02, 1.23225984e+15, 4.50836392e+15])
 vars = np.array([0.82, 10**(13.08), 1e4, np.radians(10),
                  10**(14.89), 10**(16.24)])
+# vars = np.array([2.4912e-01, 1.7048e+13, 9.3478e+03, 6.0774e-01, 1.3742e+15,
+#        3.2853e+15])
 
 #
 # Read spectrums and frequencies
@@ -76,6 +80,13 @@ for ib in range(len(bands)):
     # spm = sc.Sv_func(*vars, nu1, dist)
     # ax2.plot(nu1, spm, 'k')
 
+nu_aug = np.insert(nu, 0, (nu_04, nu_142)) # nu "augmented": two freqs added
+spec_aug = np.insert(spec, 0, (Sv_04, Sv_142)) # Sv "augmented" for new freqs
+ix_nu = nu_aug.argsort()  # Find indices to set new values in ascending order
+spec_aug = spec_aug[ix_nu] # Arrange spec_aug according to nu_aug
+
+
+    
 ax2.plot(nu_04, Sv_04, 'bo', lw=2)
 ax2.plot(nu_142, Sv_142, 'bo', lw=2)
          
