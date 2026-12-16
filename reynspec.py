@@ -56,12 +56,17 @@ nu_142 = 1.42e9
 Sv_04 = 2.5e-3
 Sv_142 = 3.93e-3
 
-result = np.column_stack((a, b))
+nu_aug = np.insert(nu, 0, (nu_04, nu_142)) # nu "augmented": two freqs added
+spec_aug = np.insert(spec, 0, (Sv_04, Sv_142)) # Sv "augmented" for new freqs
+ix_nu = nu_aug.argsort()  # Find indices to set new values in ascending order
+spec_aug = spec_aug[ix_nu] # Arrange spec_aug according to nu_aug
+
 #
 # Save table [nu, spec] as float32 binary file
 #
-nuspect = np.column_stack((nu, spec)).astype(dtype=MCMC_REAL)
-nuspect.tofile("test/nuspect.bin")
+#nu_spec = np.column_stack((nu, spec)).astype(dtype=MCMC_REAL)
+nu_spec = np.column_stack((nu_aug, spec_aug)).astype(dtype=MCMC_REAL)
+nu_spec.tofile("test/nu_spec.bin")
 
 #
 # The following three arrays MUST be determined and passed to imgpu.Mcgpu.
@@ -86,8 +91,10 @@ pmaxt1 = np.array(vars[:,2], dtype=MCMC_REAL)
 # dat:  spectra
 #
 
+# rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1,
+#                    coor=nu, dat=spec, nburn=500, niter=1500)
 rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1,
-                   coor=nu, dat=spec, nburn=500, niter=1500)
+                   coor=nu_aug, dat=spec_aug, nburn=500, niter=1500)
 
 # sys.exit(0)
 
