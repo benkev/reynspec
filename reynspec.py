@@ -96,6 +96,11 @@ pmaxt1 = np.array(vars[:,2], dtype=MCMC_REAL)
 rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1,
                    coor=nu_aug, dat=spec_aug, nburn=500, niter=1500)
 
+print("The 'rspc' object of the 'Mcgpu' class created:")
+print("rspc = imgpu.Mcgpu(pdescr=pdescr1, pmint=pmint1, pmaxt=pmaxt1, \n" \
+      "                   coor=nu_aug, dat=spec_aug, nburn=500, niter=1500)")
+
+
 # sys.exit(0)
 
 #
@@ -115,6 +120,11 @@ chi2 = rspc.chi2
 im = chi2.argmin()   # Indices of the chi^2 minimums 
 pout = rspc.pout
 
+print("In rspc.burnin_and_search():")
+print("  chi2 = rspc.chi2_2d.flatten()")
+print("  pout = rspc.pout_4d[:,0,:,:]")
+print("  pout = pout.reshape((nprm, nseq*niter))")
+print()
 print('The minimum chi^2 at chi2[%d] = %f' % (im, chi2[im]))
 print('pout[:,%d] = ' % im, pout[:,im])
 
@@ -130,5 +140,27 @@ for ip in range(6):
     plt.subplot(2,3,ip+1); plt.hist(pout[ip,:], 50, color='b'); plt.grid(1)
     # xlabel('x')
     # title(r'MCMC Output Distribution for X')
+
+#
+# Consider temperatures other than beta=0
+#
+nprm = rspc.nprm
+nbeta = rspc.nbeta
+nseq = rspc.nseq
+niter = rspc.niter
+
+po = np.copy(rspc.pout_4d)
+po = po.reshape((nprm, nbeta, nseq*niter))
+
+iprm = 3
+
+plt.figure(figsize=(12,8))
+plt.title(varnames[iprm], fontsize=16)
+for ip in range(16):
+    ib = 2*ip
+    plt.subplot(4,4,ip+1); plt.hist(po[iprm,ib,:], 50, color='b'); plt.grid(1)
+    plt.text(0.10, 0.95, r'$\beta_{%d}=%f$' % (ib, rspc.beta[ib]),
+             transform=plt.gca().transAxes, va="top", ha="left")
+
 
 plt.show()
